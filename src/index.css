@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fallback sistem dipakai bila presentasi offline (Google Fonts tidak termuat). */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-kertas: #f6f4ee;
+  --color-permukaan: #fffdf8;
+  --color-tinta: #1d1c1a;
+  --color-redup: #66625a;
+  --color-garis: #e3ded2;
+  --color-aksen: #2f3e9e;
+}
+
+body {
+  @apply bg-kertas font-sans text-tinta antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tailwind v4 mengembalikan kursor tombol ke panah; kontrol yang bisa dipakai harus terlihat bisa diklik. */
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-aksen);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
