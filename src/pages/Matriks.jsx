@@ -3,10 +3,9 @@ import { useStore } from '../store/useStore'
 import { INDIKATOR } from '../data/indikator'
 import { penilaianTerbaru, peringkat, rataRataIndikator } from '../lib/penilaian'
 import KategoriBadge from '../components/KategoriBadge'
-import { INPUT, KARTU, LABEL, TOMBOL_UTAMA } from '../components/ui'
+import { KARTU, LABEL, TOMBOL_UTAMA, SELECT } from '../components/ui'
 
-// Skor rendah diberi latar supaya pola kelemahan (per orang maupun per prinsip) langsung terlihat.
-// Sengaja netral (tinta), bukan kuning/merah: warna itu sudah berarti kategori nilai akhir.
+// Penanda skor sengaja netral (tinta, garis): kuning dan merah sudah berarti kategori nilai akhir.
 const kelasSkor = (n) => {
   if (n <= 2) return 'bg-tinta text-white'
   if (n === 3) return 'bg-garis text-tinta'
@@ -47,7 +46,7 @@ export default function Matriks() {
         </div>
         <label className="block w-full sm:w-56">
           <span className={LABEL}>Periode</span>
-          <select className={INPUT} value={periode} onChange={(e) => setCari({ periode: e.target.value })}>
+          <select className={SELECT} value={periode} onChange={(e) => setCari({ periode: e.target.value })}>
             {opsiPeriode.map((p) => <option key={p}>{p}</option>)}
           </select>
         </label>
@@ -114,7 +113,7 @@ export default function Matriks() {
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-redup" aria-label="Keterangan warna skor">
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded bg-tinta" />Skor 1–2</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded bg-garis" />Skor 3</li>
-        <li>{baris.length} dari {programmer.length} programmer dinilai di {periode}. Arahkan kursor ke nama prinsip untuk melihat definisinya.</li>
+        <li>{baris.length} dari {programmer.length} programmer dinilai di {periode}. Definisi tiap prinsip ada di Form Penilaian; di laptop, arahkan kursor ke nama prinsip.</li>
       </ul>
     </>
   )

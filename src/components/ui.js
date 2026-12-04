@@ -1,6 +1,7 @@
 // Kelas Tailwind bersama. Ditulis utuh (bukan dirangkai) supaya terdeteksi Tailwind saat build.
 
-// Warna kategori konsisten di semua halaman (CLAUDE.md): hijau, biru, kuning, merah.
+// Satu sumber warna kategori untuk semua halaman (aturan CLAUDE.md).
+// labelBatang: putih hanya lolos kontras AA di biru dan merah; hijau dan kuning pakai teks gelap.
 export const WARNA = {
   hijau: {
     badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/25',
@@ -35,8 +36,6 @@ export const WARNA = {
     labelBatang: '#ffffff',
   },
 }
-// labelBatang: warna angka di dalam batang grafik. Putih hanya lolos WCAG AA di biru dan merah;
-// hijau dan kuning butuh teks gelap (diukur: 4.52:1 dan 5.34:1).
 
 // Batas tinggi tabel peringkat dan grafik (kira-kira 7 baris / 10 batang); sisanya digulir di dalam kartu
 // supaya tim besar tidak membuat dashboard memanjang.
@@ -54,6 +53,9 @@ export const TOMBOL_BAHAYA = `${TOMBOL} text-red-700 hover:bg-red-50 active:bg-r
 // Huruf biasa (bukan kapital): huruf kapital disimpan untuk kepala tabel saja (DESIGN.md).
 export const LABEL = 'block text-sm font-semibold text-redup'
 export const INPUT = 'mt-1.5 min-h-11 w-full rounded-lg border border-garis bg-white px-3 py-2 text-sm text-tinta placeholder:text-redup hover:border-redup aria-invalid:border-red-500'
+
+// Panah kustom ada di index.css (.pilihan);
+export const SELECT = `${INPUT} pilihan`
 
 export const formatTanggal = (iso) =>
   iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Tanpa tanggal'

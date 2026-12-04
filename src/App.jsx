@@ -51,14 +51,21 @@ export default function App() {
             <Route path="/penilaian/baru" element={<FormPenilaian />} />
             <Route path="/penilaian/:id/ubah" element={<FormPenilaian />} />
             <Route path="/penilaian/:id" element={<HasilPenilaian />} />
-            <Route path="*" element={<p className="text-redup">Halaman tidak ditemukan.</p>} />
+            <Route
+              path="*"
+              element={
+                <p className="text-redup">
+                  Halaman tidak ditemukan. <Link to="/" className="font-semibold text-aksen underline">Kembali ke dashboard</Link>
+                </p>
+              }
+            />
           </Routes>
         </BatasError>
       </main>
 
       <footer className="border-t border-garis">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-redup sm:px-6">
-          Indikator: 8 prinsip etika profesi (materi Bab 1, slide 15). Data demo, kembali ke data awal saat halaman dimuat ulang.
+          Penilaian memakai 8 prinsip etika profesi (materi Bab 1, slide 15). Data demo, kembali ke data awal saat halaman dimuat ulang.
         </p>
       </footer>
     </div>
@@ -70,7 +77,8 @@ function HalamanError() {
     <div role="alert" className="rounded-2xl border border-red-200 bg-red-50/60 p-8">
       <p className="font-display text-2xl font-semibold">Halaman ini gagal ditampilkan.</p>
       <p className="mt-2 text-sm text-redup">
-        Data penilaian tidak hilang. Buka menu lain, atau muat ulang halaman (data kembali ke data awal).
+        Data yang sudah diisi masih ada. Buka menu lain untuk melanjutkan. Memuat ulang halaman akan mengembalikan data ke
+        data awal.
       </p>
       <Link to="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-aksen underline underline-offset-4">
         Kembali ke Dashboard

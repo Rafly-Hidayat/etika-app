@@ -4,7 +4,7 @@ import { useStore } from '../store/useStore'
 import { DAFTAR_KATEGORI, penilaianTerbaru, peringkat, ringkasan, tentukanKategori } from '../lib/penilaian'
 import KategoriBadge from '../components/KategoriBadge'
 import BatasError from '../components/BatasError'
-import { INPUT, KARTU, LABEL, TINGGI_MAKS, TOMBOL_UTAMA, WARNA } from '../components/ui'
+import { KARTU, LABEL, TINGGI_MAKS, TOMBOL_UTAMA, WARNA, SELECT } from '../components/ui'
 
 // ApexCharts cukup besar; dimuat terpisah supaya halaman lain tidak ikut menanggungnya.
 const GrafikNilai = lazy(() => import('../components/GrafikNilai'))
@@ -38,8 +38,7 @@ export default function Dashboard() {
         </div>
         <label className="block w-full sm:w-56">
           <span className={LABEL}>Periode</span>
-          <select className={INPUT} value={periode} onChange={handlePeriode}>
-            <option value="">Terbaru per programmer</option>
+          <select className={SELECT} value={periode} onChange={handlePeriode}>
             {opsiPeriode.map((p) => <option key={p}>{p}</option>)}
           </select>
         </label>
@@ -130,13 +129,14 @@ export default function Dashboard() {
           <figure className={`${KARTU} p-5 lg:col-span-2`}>
             <figcaption>
               <span className="block font-display text-xl font-semibold">Siapa yang perlu pembinaan atau SP?</span>
-              <span className="mt-1 block text-sm text-redup">Batang di kiri garis 70 perlu pembinaan; di kiri garis 55 perlu SP.</span>
+              <span className="mt-1 block text-sm text-redup">Garis putus-putus adalah batas kategori. Di kiri garis 70 perlu pembinaan, di kiri garis 55 perlu SP.</span>
             </figcaption>
             {/* File grafik dimuat terpisah; kalau gagal (mis. jaringan putus saat presentasi), tabel tetap tampil. */}
             <BatasError
               fallback={
                 <p role="alert" className="py-16 text-center text-sm text-redup">
-                  Grafik gagal dimuat. Tabel peringkat tetap berisi data lengkap; muat ulang halaman untuk mencoba lagi.
+                  Grafik gagal dimuat. Tabel peringkat tetap berisi data lengkap. Muat ulang halaman untuk mencoba lagi
+                  (penilaian yang baru ditambahkan akan hilang).
                 </p>
               }
             >

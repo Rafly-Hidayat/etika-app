@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../store/useStore'
 import { penilaianTerbaru, lengkapiNilai } from '../lib/penilaian'
 import KategoriBadge from '../components/KategoriBadge'
-import { INPUT, KARTU, LABEL, TOMBOL_BAHAYA, TOMBOL_KEDUA, TOMBOL_UTAMA, formatTanggal } from '../components/ui'
+import { INPUT, KARTU, LABEL, TOMBOL_BAHAYA, TOMBOL_KEDUA, TOMBOL_UTAMA, formatTanggal, SELECT } from '../components/ui'
 
 const LEVEL = ['Junior', 'Middle', 'Senior']
 const FORM_KOSONG = { nama: '', level: 'Junior', tim: '', tanggalBergabung: '' }
@@ -142,7 +142,7 @@ function FormProgrammer({ awal, judul, onSimpan, onBatal }) {
         </label>
         <label className="block">
           <span className={LABEL}>Level</span>
-          <select className={INPUT} value={form.level} onChange={ubah('level')}>
+          <select className={SELECT} value={form.level} onChange={ubah('level')}>
             {LEVEL.map((l) => <option key={l}>{l}</option>)}
           </select>
         </label>

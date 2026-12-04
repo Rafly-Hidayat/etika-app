@@ -20,7 +20,7 @@ const q4 = { periode: '2026-Q4', penilai: PENILAI, tanggal: '2026-11-30' }
 
 // Nilai di komentar = hasil hitungNilai, untuk cek cepat saat demo.
 export const SEED_PENILAIAN = [
-  { id: 'n1', programmerId: 'p1', ...q3, skor: skor(4, 4, 3, 4, 5, 4, 3, 4), catatan: 'Contoh perhitungan di PRD.' }, // 78
+  { id: 'n1', programmerId: 'p1', ...q3, skor: skor(4, 4, 3, 4, 5, 4, 3, 4), catatan: 'Beberapa task lewat deadline. Pernah membagikan file konfigurasi lewat chat tim.' }, // 78
   { id: 'n2', programmerId: 'p1', ...q4, skor: skor(5, 4, 4, 4, 5, 4, 4, 5), catatan: 'Mulai rutin menulis test.' }, // 88
   { id: 'n3', programmerId: 'p2', ...q4, skor: skor(5, 5, 5, 4, 5, 5, 5, 5), catatan: '' }, // 98
   { id: 'n4', programmerId: 'p3', ...q3, skor: skor(3, 3, 3, 3, 3, 3, 4, 3), catatan: 'Sering melewati deadline.' }, // 64

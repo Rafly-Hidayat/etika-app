@@ -19,6 +19,7 @@ export default function GrafikNilai({ data }) {
       toolbar: { show: false },
       animations: { enabled: !kurangiGerak },
       parentHeightOffset: 0,
+      accessibility: { description: 'Grafik batang nilai akhir tiap programmer, dengan garis batas kategori 85, 70, dan 55.' },
     },
     plotOptions: { bar: { horizontal: true, distributed: true, borderRadius: 4, barHeight: '62%' } },
     colors: data.map((d) => WARNA[d.warna].hex),
@@ -60,7 +61,6 @@ export default function GrafikNilai({ data }) {
           options={options}
         />
       </div>
-      <p className="mt-1 text-xs text-redup">Garis putus-putus: batas kategori 85, 70, 55.</p>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-redup" aria-label="Keterangan warna">
         {DAFTAR_KATEGORI.map((k) => (
           <li key={k.kategori} className="flex items-center gap-1.5">

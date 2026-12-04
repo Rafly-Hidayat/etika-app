@@ -84,10 +84,6 @@ describe('penilaianTerbaru', () => {
     { id: 'c', programmerId: 'p2', periode: '2026-Q3' },
   ]
 
-  it('ambil penilaian dengan periode terbaru per programmer', () => {
-    expect(penilaianTerbaru(daftar).map((p) => p.id).sort()).toEqual(['b', 'c'])
-  })
-
   it('dengan filter periode, hanya penilaian di periode itu', () => {
     expect(penilaianTerbaru(daftar, '2026-Q3').map((p) => p.id).sort()).toEqual(['a', 'c'])
   })

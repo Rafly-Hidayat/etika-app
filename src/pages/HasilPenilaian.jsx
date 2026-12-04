@@ -84,14 +84,14 @@ export default function HasilPenilaian() {
         <div className={`${KARTU} p-6 lg:col-span-2`}>
           <p className={LABEL}>Perlu perhatian</p>
           {lemah.length === 0 ? (
-            <p className="mt-3 text-sm">Semua indikator mendapat skor 5. Tidak ada yang perlu perbaikan.</p>
+            <p className="mt-3 text-sm">Semua prinsip mendapat skor 5. Tidak ada yang perlu perbaikan.</p>
           ) : lemah.length === INDIKATOR.length ? (
             <p className="mt-3 text-sm">
-              Semua indikator mendapat skor {lemah[0].skor}. Tidak ada prinsip yang tertinggal dari yang lain.
+              Semua prinsip mendapat skor {lemah[0].skor}. Tidak ada prinsip yang tertinggal dari yang lain.
             </p>
           ) : lemah.length > MAKS_RINCI ? (
             <>
-              <p className="mt-3 text-sm text-redup">{lemah.length} indikator sama-sama mendapat skor {lemah[0].skor}:</p>
+              <p className="mt-3 text-sm text-redup">{lemah.length} prinsip sama-sama mendapat skor {lemah[0].skor}:</p>
               <p className="mt-1 font-semibold">{lemah.map((l) => l.nama).join(', ')}</p>
             </>
           ) : (
@@ -119,7 +119,7 @@ export default function HasilPenilaian() {
       </section>
 
       <section aria-labelledby="judul-rincian" className={`${KARTU} mt-6 overflow-x-auto`}>
-        <h2 id="judul-rincian" className="px-5 pt-5 font-display text-xl font-semibold sm:px-6">Rincian per indikator</h2>
+        <h2 id="judul-rincian" className="px-5 pt-5 font-display text-xl font-semibold sm:px-6">Rincian per prinsip</h2>
         <table className="mt-3 w-full min-w-[600px] text-left text-sm">
           <thead className="border-y border-garis text-xs uppercase tracking-wider text-redup">
             <tr>

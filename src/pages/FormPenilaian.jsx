@@ -5,7 +5,7 @@ import { INDIKATOR, SKALA_SKOR } from '../data/indikator'
 import { hitungNilai, tentukanKategori, periodeSudahDinilai } from '../lib/penilaian'
 import { daftarPeriode, periodeDari, tanggalHariIni } from '../lib/periode'
 import KategoriBadge from '../components/KategoriBadge'
-import { INPUT, KARTU, LABEL, TOMBOL_KEDUA, TOMBOL_UTAMA, WARNA } from '../components/ui'
+import { INPUT, KARTU, LABEL, TOMBOL_KEDUA, TOMBOL_UTAMA, WARNA, SELECT } from '../components/ui'
 
 // Dipakai untuk /penilaian/baru dan /penilaian/:id/ubah. `key` memastikan state form
 // direset saat pindah antar-mode (React Router memakai ulang komponen yang sama).
@@ -58,7 +58,7 @@ function IsiForm({ awal, idUbah }) {
   const kurang = [
     !form.programmerId && 'pilih programmer',
     !form.penilai.trim() && 'isi nama penilai',
-    !lengkap && `beri skor ${INDIKATOR.length - terisi} indikator lagi`,
+    !lengkap && `beri skor ${INDIKATOR.length - terisi} prinsip lagi`,
   ].filter(Boolean)
 
   const handleSubmit = (e) => {
@@ -95,7 +95,7 @@ function IsiForm({ awal, idUbah }) {
             <h2 id="judul-identitas" className="sr-only">Identitas penilaian</h2>
             <label className="block">
               <span className={LABEL}>Programmer *</span>
-              <select className={INPUT} value={form.programmerId} onChange={ubah('programmerId')} aria-invalid={ganda}>
+              <select className={SELECT} value={form.programmerId} onChange={ubah('programmerId')} aria-invalid={ganda}>
                 <option value="">Pilih programmer</option>
                 {programmer.map((p) => (
                   <option key={p.id} value={p.id}>{p.nama} ({p.level})</option>
@@ -104,13 +104,13 @@ function IsiForm({ awal, idUbah }) {
             </label>
             <label className="block">
               <span className={LABEL}>Periode *</span>
-              <select className={INPUT} value={form.periode} onChange={ubah('periode')} aria-invalid={ganda}>
+              <select className={SELECT} value={form.periode} onChange={ubah('periode')} aria-invalid={ganda}>
                 {opsiPeriode.map((p) => <option key={p}>{p}</option>)}
               </select>
             </label>
             <label className="block">
               <span className={LABEL}>Penilai *</span>
-              <input className={INPUT} value={form.penilai} onChange={ubah('penilai')} placeholder="mis. Hendra (CTO)" />
+              <input className={INPUT} value={form.penilai} onChange={ubah('penilai')} placeholder="Nama dan jabatan, mis. CTO" />
             </label>
             {ganda && (
               <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-3">
@@ -158,7 +158,7 @@ function KartuIndikator({ nomor, indikator, nilai, onPilih }) {
         <div>
           <p id={idJudul} className="font-semibold">
             <span className="mr-2 font-display text-redup">{String(nomor).padStart(2, '0')}</span>
-            Prinsip {indikator.nama}
+            {indikator.nama}
           </p>
           <p className="mt-1 text-sm italic text-redup">“{indikator.definisi}”</p>
           <p className="mt-2 text-sm">{indikator.perilaku}</p>
@@ -204,11 +204,11 @@ function PratinjauNilai({ nilai, hasil, terisi }) {
           </p>
         </div>
       ) : (
-        <p className="mt-4 text-sm text-redup">Isi semua indikator untuk melihat kategori.</p>
+        <p className="mt-4 text-sm text-redup">Beri skor semua prinsip untuk melihat kategori.</p>
       )}
       <div className="mt-5">
         <div className="flex justify-between text-xs text-redup">
-          <span>Indikator terisi</span>
+          <span>Prinsip terisi</span>
           <span className="font-semibold text-tinta">{terisi} / {INDIKATOR.length}</span>
         </div>
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-garis">

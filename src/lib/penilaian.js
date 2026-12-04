@@ -80,7 +80,6 @@ export function lengkapiNilai(penilaian) {
   return { ...penilaian, nilai, ...tentukanKategori(nilai) }
 }
 
-/** Penilaian yang sudah dilengkapi nilai, urut dari nilai tertinggi. */
 export function peringkat(daftar) {
   return daftar.map(lengkapiNilai).sort((a, b) => b.nilai - a.nilai)
 }
