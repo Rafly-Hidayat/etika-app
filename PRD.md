@@ -37,7 +37,7 @@ Nama dan definisi prinsip diambil dari materi Bab 1 slide 15 ("Macam prinsip eti
 |---|---|---|---|---|
 | `standar_teknis` | Standar Teknis | Profesi dilakukan sesuai keahlian | Mengikuti coding standard tim, lolos code review, menulis test, dokumentasi memadai | 10% |
 | `kompetensi` | Kompetensi | Melaksanakan pekerjaan sesuai jasa profesionalnya, kompetensi dan ketekunan | Mengerjakan task sesuai kemampuan, tekun, terus belajar teknologi baru | 10% |
-| `tanggung_jawab` | Tanggung Jawab | Melaksanakan tanggung jawabnya sebagai profesional | Tepat deadline, mengakui dan memperbaiki bug sendiri, tidak lempar tanggung jawab | 10% |
+| `tanggung_jawab` | Tanggung Jawab | Profesi melaksanakan tanggung jawabnya sebagai profesional | Tepat deadline, mengakui dan memperbaiki bug sendiri, tidak lempar tanggung jawab | 10% |
 | `kepentingan_publik` | Kepentingan Publik | Menghormati kepentingan publik | Memperhatikan keamanan dan privasi pengguna akhir, tidak membuat fitur yang merugikan pengguna | 10% |
 | `integritas` | Integritas | Menjunjung tinggi nilai tanggung jawab profesional | Jujur dalam laporan progres, tidak plagiat kode, tidak melanggar lisensi software | **20%** |
 | `objektivitas` | Objektivitas | Menjaga objektivitas dalam pemenuhan kewajiban | Keputusan teknis berbasis data/fakta, code review adil tanpa pilih kasih | 10% |

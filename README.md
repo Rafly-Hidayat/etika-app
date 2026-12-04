@@ -7,7 +7,7 @@ Tugas kelompok mata kuliah **Etika Profesi** ("Aplikasi Etika Profesi IT"). Prin
 ## Fitur
 
 - **Dashboard:** rata-rata nilai tim, jumlah programmer per kategori, tabel peringkat, dan grafik batang dengan garis batas kategori. Bisa difilter per periode.
-- **Matriks per periode:** semua programmer × 8 indikator dalam satu tabel. Skor rendah diberi warna, dan baris bawah menampilkan rata-rata tim per indikator.
+- **Matriks per periode:** semua programmer × 8 indikator dalam satu tabel. Skor rendah ditandai, dan baris bawah menampilkan rata-rata tim per indikator.
 - **Kelola programmer:** tambah, ubah, hapus data programmer (nama, level, tim, tanggal bergabung).
 - **Form penilaian:** skor 1 sampai 5 untuk tiap indikator, dengan pratinjau nilai dan kategori yang langsung berubah saat diisi. Satu programmer hanya bisa dinilai sekali per periode.
 - **Hasil penilaian:** nilai akhir, kategori, rekomendasi, indikator yang perlu perhatian, rincian kontribusi tiap indikator, dan riwayat dari periode ke periode.
@@ -49,7 +49,7 @@ npm run preview   # jalankan hasil build
 ## Catatan
 
 - **Tanpa backend.** Semua data disimpan di memori browser. Saat halaman dimuat ulang, data kembali ke data contoh. Ini disengaja supaya demo selalu mulai dari keadaan yang sama.
-- Data contoh (7 programmer, beberapa periode) ada di `src/data/seed.js`.
+- Data contoh (6 programmer, 2 periode: 2026-Q3 dan 2026-Q4) ada di `src/data/seed.js`.
 - Semua rumus dan batas kategori ada di satu tempat, `src/lib/penilaian.js`.
 
 ## Teknologi
