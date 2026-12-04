@@ -94,7 +94,7 @@ function IsiForm({ awal, idUbah }) {
           <section aria-labelledby="judul-identitas" className={`${KARTU} grid gap-4 p-5 sm:grid-cols-3 sm:p-6`}>
             <h2 id="judul-identitas" className="sr-only">Identitas penilaian</h2>
             <label className="block">
-              <span className={LABEL}>Programmer *</span>
+              <span className={LABEL}>Programmer <span className="text-red-600">*</span> </span>
               <select className={SELECT} value={form.programmerId} onChange={ubah('programmerId')} aria-invalid={ganda}>
                 <option value="">Pilih programmer</option>
                 {programmer.map((p) => (
@@ -103,13 +103,13 @@ function IsiForm({ awal, idUbah }) {
               </select>
             </label>
             <label className="block">
-              <span className={LABEL}>Periode *</span>
+              <span className={LABEL}>Periode <span className="text-red-600">*</span> </span>
               <select className={SELECT} value={form.periode} onChange={ubah('periode')} aria-invalid={ganda}>
                 {opsiPeriode.map((p) => <option key={p}>{p}</option>)}
               </select>
             </label>
             <label className="block">
-              <span className={LABEL}>Penilai *</span>
+              <span className={LABEL}>Penilai <span className="text-red-600">*</span> </span>
               <input className={INPUT} value={form.penilai} onChange={ubah('penilai')} placeholder="Nama dan jabatan, mis. CTO" />
             </label>
             {ganda && (

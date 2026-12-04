@@ -65,7 +65,7 @@ export default function App() {
 
       <footer className="border-t border-garis">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-redup sm:px-6">
-          Penilaian memakai 8 prinsip etika profesi (materi Bab 1, slide 15). Data demo, kembali ke data awal saat halaman dimuat ulang.
+          Penilaian memakai 8 prinsip etika profesi. Data hanya dummy untuk contoh.
         </p>
       </footer>
     </div>
